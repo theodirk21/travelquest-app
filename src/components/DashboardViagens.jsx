@@ -1,11 +1,18 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
-import { Compass, Plus, MapPin, LogOut, Calendar, ChevronRight } from 'lucide-react';
+import { Compass, Plus, MapPin, LogOut, Calendar, ArrowUpRight, Sparkles } from 'lucide-react';
+import { formatarDatasViagem, viagemEstaEncerrada } from '../lib/viagens';
 
 export default function DashboardViagens({ user, onLogout, onNovaViagem, onSelecionarViagem }) {
   const [viagens, setViagens] = useState([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState('');
+  const [agora, setAgora] = useState(() => new Date());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setAgora(new Date()), 60000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     let ativo = true;
@@ -21,6 +28,9 @@ export default function DashboardViagens({ user, onLogout, onNovaViagem, onSelec
               id,
               titulo,
               pais_principal,
+              data_inicio,
+              data_fim,
+              finalizada_em,
               created_at
             )
           `)
@@ -51,100 +61,105 @@ export default function DashboardViagens({ user, onLogout, onNovaViagem, onSelec
     };
   }, [user.id]);
 
+  const primeiroNome = user.email?.split('@')[0] || 'viajante';
+
   return (
-    <div className="max-w-md mx-auto bg-slate-900 text-slate-100 min-h-screen p-6 rounded-3xl shadow-2xl border border-slate-800 flex flex-col justify-between">
-      {/* Topo / Header */}
-      <div>
-        <div className="flex justify-between items-center mb-6">
-          <div className="flex items-center gap-2">
-            <div className="bg-cyan-500/20 p-2 rounded-xl text-cyan-400">
-              <Compass size={24} />
-            </div>
-            <span className="font-bold tracking-wider text-cyan-400">TravelQuest</span>
-          </div>
-          <button 
-            onClick={onLogout}
-            className="flex items-center gap-1 text-xs text-slate-400 hover:text-red-400 transition-colors"
-          >
-            <LogOut size={16} /> Sair
+    <main className="dashboard-page">
+      <header className="dashboard-topbar">
+        <a className="dashboard-brand" href="#" aria-label="TravelQuest início">
+          <span className="dashboard-brand-mark"><Compass size={20} /></span>
+          <span>travel<span>quest</span></span>
+        </a>
+        <div className="dashboard-account">
+          <span className="dashboard-account-email">{user.email}</span>
+          <button type="button" onClick={onLogout} className="dashboard-logout">
+            <LogOut size={15} /> <span>Sair</span>
           </button>
         </div>
+      </header>
 
-        {/* Boas-vindas e Perfil */}
-        <div className="bg-gradient-to-r from-cyan-600 to-teal-700 p-6 rounded-2xl mb-6 shadow-lg">
-          <h1 className="text-xl font-black text-white">Olá, Explorador!</h1>
-          <p className="text-cyan-100 text-xs mt-1 truncate">Conta: {user.email}</p>
+      <section className="dashboard-hero">
+        <div className="dashboard-hero-copy">
+          <span className="dashboard-kicker"><Sparkles size={14} /> SEU DIÁRIO DE EXPEDIÇÕES</span>
+          <h1>Olá, {primeiroNome}.<br /><em>Para onde vamos?</em></h1>
+          <p>Planeje com quem você gosta. O resto vira história.</p>
         </div>
+        <div className="dashboard-hero-art" aria-hidden="true">
+          <div className="dashboard-sun" />
+          <div className="dashboard-hill dashboard-hill-back" />
+          <div className="dashboard-hill dashboard-hill-front" />
+          <div className="dashboard-route">
+            <span className="dashboard-route-point dashboard-route-start" />
+            <span className="dashboard-route-point dashboard-route-end"><MapPin size={17} /></span>
+          </div>
+          <span className="dashboard-hero-stamp">VÁ<br />MAIS<br />LONGE</span>
+        </div>
+        <div className="dashboard-hero-index">01 <span>/</span> EXPLORE</div>
+      </section>
 
-        {/* Secção de Viagens */}
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xs font-semibold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
-            <Calendar size={16} /> As Suas Expedições & Histórico
-          </h2>
-          <button 
-            onClick={onNovaViagem}
-            className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-3 py-1.5 rounded-xl text-xs transition-colors flex items-center gap-1 shadow-md"
-          >
-            <Plus size={14} /> Nova Viagem
+      <section className="dashboard-trips">
+        <div className="dashboard-section-heading">
+          <div>
+            <p className="dashboard-section-kicker">SEU MAPA PESSOAL</p>
+            <h2>Suas expedições <span>{viagens.length.toString().padStart(2, '0')}</span></h2>
+          </div>
+          <button type="button" onClick={onNovaViagem} className="dashboard-create">
+            <Plus size={17} /> Nova viagem
           </button>
         </div>
 
         {erro && (
-          <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 text-red-200 rounded-xl text-xs">
+          <div className="mb-5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
             {erro}
           </div>
         )}
 
         {loading ? (
-          <div className="text-center py-10 text-slate-400 text-xs">A carregar expedições...</div>
+          <div className="dashboard-loading">Preparando seu mapa de viagens…</div>
         ) : viagens.length === 0 ? (
-          <div className="text-center py-12 bg-slate-800/40 rounded-2xl border border-slate-800 p-6 space-y-3">
-            <MapPin className="mx-auto text-slate-600" size={36} />
-            <p className="text-slate-300 text-sm font-medium">Ainda não tens nenhuma expedição.</p>
-            <p className="text-slate-500 text-xs">Cria a tua primeira viagem a solo ou em conjunto com amigos!</p>
-            <button 
-              onClick={onNovaViagem}
-              className="mt-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition-colors inline-flex items-center gap-1.5"
-            >
-              <Plus size={16} /> Criar Primeira Viagem
+          <div className="dashboard-empty">
+            <div className="dashboard-empty-icon"><MapPin size={25} /></div>
+            <p className="dashboard-empty-kicker">TODA GRANDE VIAGEM COMEÇA COM UMA IDEIA</p>
+            <h3>Seu mapa ainda está em branco.</h3>
+            <p>Crie sua primeira expedição, adicione destinos e convide seus companheiros de viagem.</p>
+            <button type="button" onClick={onNovaViagem} className="dashboard-create">
+              <Plus size={17} /> Criar minha primeira viagem
             </button>
           </div>
         ) : (
-          <div className="space-y-3 max-h-[50vh] overflow-y-auto pr-1">
-            {viagens.map((viagem) => (
-              <div 
-                key={viagem.id} 
+          <div className="dashboard-trip-grid">
+            {viagens.map((viagem, index) => (
+              <button
+                type="button"
+                key={viagem.id}
                 onClick={() => onSelecionarViagem(viagem)}
-                className="bg-slate-800 hover:bg-slate-750 border border-slate-700/80 hover:border-cyan-500/50 p-4 rounded-2xl transition-all cursor-pointer flex justify-between items-center group shadow-md"
+                className={`dashboard-trip-card dashboard-trip-card-${index % 3}`}
               >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-bold text-white text-sm group-hover:text-cyan-300 transition-colors">
-                      {viagem.titulo}
-                    </h3>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
-                      viagem.papel === 'dono' ? 'bg-cyan-500/20 text-cyan-300' : 'bg-teal-500/20 text-teal-300'
-                    }`}>
-                      {viagem.papel === 'dono' ? 'Dono' : 'Colaborador'}
-                    </span>
-                  </div>
-                  <p className="text-slate-400 text-xs flex items-center gap-1">
-                    <MapPin size={12} className="text-cyan-400" /> {viagem.pais_principal}
-                  </p>
-                </div>
-                <div className="bg-slate-900/80 p-2 rounded-xl text-slate-400 group-hover:text-cyan-400 group-hover:bg-cyan-500/15 transition-all">
-                  <ChevronRight size={18} />
-                </div>
-              </div>
+                <span className="dashboard-trip-number">EXPEDIÇÃO {String(index + 1).padStart(2, '0')}</span>
+                <span className="dashboard-trip-icon"><MapPin size={18} /></span>
+                <span className="dashboard-trip-title">{viagem.titulo}</span>
+                <span className="dashboard-trip-country">{viagem.pais_principal}</span>
+                <span className="dashboard-trip-date">
+                  <Calendar size={13} /> {formatarDatasViagem(viagem.data_inicio, viagem.data_fim)}
+                </span>
+                {viagemEstaEncerrada(viagem, agora) && (
+                  <span className="dashboard-trip-closed">Ranking finalizado</span>
+                )}
+                <span className={`dashboard-trip-role ${viagem.papel === 'dono' ? 'is-owner' : ''}`}>
+                  {viagem.papel === 'dono' ? 'Organizador' : 'Colaborador'}
+                </span>
+                <span className="dashboard-trip-open"><ArrowUpRight size={18} /></span>
+              </button>
             ))}
           </div>
         )}
-      </div>
+      </section>
 
-      {/* Rodapé informativo */}
-      <div className="text-center pt-6 text-[11px] text-slate-500 border-t border-slate-800/80 mt-6">
-        TravelQuest • Planeamento colaborativo em tempo real
-      </div>
-    </div>
+      <footer className="dashboard-footer">
+        <span>TRAVELQUEST</span>
+        <span>Feito para as histórias que ainda estão por vir.</span>
+        <Calendar size={15} />
+      </footer>
+    </main>
   );
 }

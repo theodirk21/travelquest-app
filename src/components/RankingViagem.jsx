@@ -14,10 +14,19 @@ async function buscarRanking(viagemId) {
   return data ?? [];
 }
 
-export default function RankingViagem({ viagemId, userId, refreshKey, onRankingAtualizado }) {
+export default function RankingViagem({
+  viagemId,
+  userId,
+  encerrado = false,
+  refreshKey,
+  onRankingAtualizado,
+}) {
   const [participantes, setParticipantes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState('');
+  const empatadosNaLideranca = participantes.filter(
+    (participante) => participante.pontos_totais === participantes[0]?.pontos_totais,
+  );
 
   const carregarRanking = async () => {
     try {
@@ -52,21 +61,23 @@ export default function RankingViagem({ viagemId, userId, refreshKey, onRankingA
     }
 
     void atualizarRanking();
-    const intervalo = window.setInterval(() => {
-      void atualizarRanking();
-    }, 10000);
+    const intervalo = encerrado
+      ? null
+      : window.setInterval(() => {
+        void atualizarRanking();
+      }, 10000);
 
     return () => {
       ativo = false;
-      window.clearInterval(intervalo);
+      if (intervalo !== null) window.clearInterval(intervalo);
     };
-  }, [viagemId, refreshKey, onRankingAtualizado]);
+  }, [viagemId, encerrado, refreshKey, onRankingAtualizado]);
 
   return (
     <section>
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-xs font-semibold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
-          <Trophy size={16} /> Ranking da Expedição
+          <Trophy size={16} /> {encerrado ? 'Resultado final' : 'Ranking da Expedição'}
         </h2>
         <button
           type="button"
@@ -81,7 +92,9 @@ export default function RankingViagem({ viagemId, userId, refreshKey, onRankingA
           <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
         </button>
       </div>
-      <p className="mb-3 text-[10px] text-slate-500">Atualizado automaticamente a cada 10 segundos.</p>
+      <p className="mb-3 text-[10px] text-slate-500">
+        {encerrado ? 'Classificação final da expedição.' : 'Atualizado automaticamente a cada 10 segundos.'}
+      </p>
 
       {erro && (
         <div className="p-3 bg-red-500/20 border border-red-500/40 text-red-200 rounded-xl text-xs">
@@ -99,32 +112,47 @@ export default function RankingViagem({ viagemId, userId, refreshKey, onRankingA
           Ainda não há participantes no ranking.
         </div>
       ) : (
-        <div className="space-y-2">
-          {participantes.map((participante, index) => {
-            const eUtilizadorAtual = participante.perfil_id === userId;
-            const estiloPosicao = estilosPosicao[index] || 'bg-slate-700 text-slate-300 border-slate-600';
-
-            return (
-              <div
-                key={participante.perfil_id}
-                className={`flex items-center gap-3 border p-3 rounded-xl ${
-                  eUtilizadorAtual ? 'bg-cyan-500/10 border-cyan-400/40' : 'bg-slate-800 border-slate-700'
-                }`}
-              >
-                <span className={`w-7 h-7 shrink-0 flex items-center justify-center border rounded-full text-xs font-black ${estiloPosicao}`}>
-                  {index === 0 ? <Crown size={14} /> : index + 1}
+        <>
+          {encerrado && (
+            <div className="mb-3 flex items-center gap-3 rounded-xl border border-amber-300/25 bg-amber-300/10 p-3">
+              <Trophy size={19} className="shrink-0 text-amber-300" />
+              <p className="min-w-0 text-xs text-amber-100">
+                <span className="font-bold">
+                  {empatadosNaLideranca.length > 1
+                    ? `Empate: ${empatadosNaLideranca.map((participante) => participante.nome).join(', ')}`
+                    : `Vencedor: ${participantes[0].nome}`}
                 </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-white truncate">
-                    {participante.nome} {eUtilizadorAtual && <span className="text-cyan-300">(tu)</span>}
-                  </p>
-                  <p className="text-[10px] text-slate-400">{participante.papel === 'dono' ? 'Organizador' : 'Colaborador'}</p>
+                <span className="ml-1 text-amber-100/70">com {participantes[0].pontos_totais} pts</span>
+              </p>
+            </div>
+          )}
+          <div className="space-y-2">
+            {participantes.map((participante, index) => {
+              const eUtilizadorAtual = participante.perfil_id === userId;
+              const estiloPosicao = estilosPosicao[index] || 'bg-slate-700 text-slate-300 border-slate-600';
+
+              return (
+                <div
+                  key={participante.perfil_id}
+                  className={`flex items-center gap-3 border p-3 rounded-xl ${
+                    eUtilizadorAtual ? 'bg-cyan-500/10 border-cyan-400/40' : 'bg-slate-800 border-slate-700'
+                  }`}
+                >
+                  <span className={`w-7 h-7 shrink-0 flex items-center justify-center border rounded-full text-xs font-black ${estiloPosicao}`}>
+                    {index === 0 ? <Crown size={14} /> : index + 1}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-semibold text-slate-100 truncate">
+                      {participante.nome} {eUtilizadorAtual && <span className="text-cyan-300">(tu)</span>}
+                    </p>
+                    <p className="text-[10px] text-slate-400">{participante.papel === 'dono' ? 'Organizador' : 'Colaborador'}</p>
+                  </div>
+                  <span className="text-sm font-black text-amber-300">{participante.pontos_totais} pts</span>
                 </div>
-                <span className="text-sm font-black text-amber-300">{participante.pontos_totais} pts</span>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        </>
       )}
     </section>
   );

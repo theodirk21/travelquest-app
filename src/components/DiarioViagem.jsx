@@ -260,7 +260,7 @@ export default function DiarioViagem({ viagemId, userId, refreshKey }) {
             <button
               type="button"
               onClick={() => setFotoAberta(null)}
-              className="absolute -right-3 -top-3 z-10 rounded-full bg-slate-800 p-2 text-white hover:bg-slate-700"
+              className="absolute -right-3 -top-3 z-10 rounded-full bg-slate-800 p-2 text-slate-100 hover:bg-slate-700"
               aria-label="Fechar foto"
             >
               <X size={20} />

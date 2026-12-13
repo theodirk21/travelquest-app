@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { supabase } from '../lib/supabase';
-import { Compass, UserPlus, Trash2, MapPin, Sparkles, LogOut, Check } from 'lucide-react';
+import { Compass, UserPlus, Trash2, MapPin, Sparkles, LogOut, Check, CalendarDays } from 'lucide-react';
 
 export default function SetupViagem({ user, onLogout, onViagemCriada }) {
   const [tituloViagem, setTituloViagem] = useState('');
   const [paisPrincipal, setPaisPrincipal] = useState('');
+  const [dataInicio, setDataInicio] = useState('');
+  const [dataFim, setDataFim] = useState('');
   const [emailConvidado, setEmailConvidado] = useState('');
   
   // Lista de participantes (por defeito, inclui o próprio utilizador logado)
@@ -80,6 +82,14 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
         nome: cidade.nome.trim(),
       }));
 
+      if (!dataInicio || !dataFim) {
+        throw new Error('Informe as datas de partida e retorno.');
+      }
+
+      if (dataFim < dataInicio) {
+        throw new Error('A data de retorno não pode ser anterior à data de partida.');
+      }
+
       if (!pais || cidadesNormalizadas.some((cidade) => !cidade.nome)) {
         throw new Error('Informe um país e todas as cidades do roteiro.');
       }
@@ -106,6 +116,8 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
         .insert([{ 
           titulo: tituloViagem, 
           pais_principal: pais,
+          data_inicio: dataInicio,
+          data_fim: dataFim,
           created_by: user.id,
         }])
         .select()
@@ -179,7 +191,7 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
   };
   
   return (
-    <div className="max-w-md mx-auto bg-slate-900 text-slate-100 min-h-screen p-6 rounded-3xl shadow-2xl border border-slate-800">
+    <div className="max-w-5xl mx-auto bg-slate-900 text-slate-100 min-h-screen p-5 md:p-9 rounded-[2rem] shadow-2xl border border-slate-800">
       {/* Topo / Header */}
       <div className="flex justify-between items-center mb-6">
         <div className="flex items-center gap-2">
@@ -197,10 +209,12 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
       </div>
 
       <div className="bg-gradient-to-r from-cyan-600 to-teal-700 p-6 rounded-2xl mb-6 shadow-lg">
-        <h1 className="text-xl font-black text-white flex items-center gap-2">
+        <h1 className="text-xl font-black text-slate-100 flex items-center gap-2">
           <Sparkles size={20} /> Nova Expedição Colaborativa
         </h1>
-        <p className="text-cyan-100 text-xs mt-1">Monte o roteiro e convide participantes para planear em conjunto</p>
+        <p className="text-cyan-100 text-xs mt-1">
+          Monte o roteiro, escolha as datas e convide participantes. O ranking encerra no retorno ou quando o organizador finalizar.
+        </p>
       </div>
 
       {erro && (
@@ -220,7 +234,7 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
               value={tituloViagem}
               onChange={(e) => setTituloViagem(e.target.value)}
               placeholder="Ex: Mochilão Europa 2026"
-              className="w-full mt-1 bg-slate-800 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-cyan-400 text-white"
+              className="w-full mt-1 bg-slate-800 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-cyan-400 text-slate-100"
             />
           </div>
 
@@ -232,8 +246,39 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
               value={paisPrincipal}
               onChange={(e) => setPaisPrincipal(e.target.value)}
               placeholder="Ex: Itália"
-              className="w-full mt-1 bg-slate-800 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-cyan-400 text-white"
+              className="w-full mt-1 bg-slate-800 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-cyan-400 text-slate-100"
             />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="trip-start-date" className="text-xs font-semibold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
+                <CalendarDays size={14} /> Data de partida
+              </label>
+              <input
+                id="trip-start-date"
+                type="date"
+                required
+                value={dataInicio}
+                onChange={(e) => setDataInicio(e.target.value)}
+                className="w-full mt-1 bg-slate-800 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-cyan-400 text-slate-100"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="trip-end-date" className="text-xs font-semibold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
+                <CalendarDays size={14} /> Data de retorno
+              </label>
+              <input
+                id="trip-end-date"
+                type="date"
+                required
+                min={dataInicio || undefined}
+                value={dataFim}
+                onChange={(e) => setDataFim(e.target.value)}
+                className="w-full mt-1 bg-slate-800 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-cyan-400 text-slate-100"
+              />
+            </div>
           </div>
         </div>
 
@@ -257,7 +302,7 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
               <div key={c.id} className="flex justify-between items-center bg-slate-800 px-3 py-2.5 rounded-xl text-xs border border-slate-700">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-cyan-400"></div>
-                  <span className="font-medium text-white">{c.email}</span>
+                  <span className="font-medium text-slate-100">{c.email}</span>
                   {c.id === user.id && <span className="text-[10px] bg-cyan-500/20 text-cyan-300 px-1.5 py-0.5 rounded">Tu (Organizador)</span>}
                 </div>
                 {c.id !== user.id && (
@@ -276,7 +321,7 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
               value={emailConvidado}
               onChange={(e) => setEmailConvidado(e.target.value)}
               placeholder="participante@exemplo.com"
-              className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-cyan-400 text-white"
+              className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-cyan-400 text-slate-100"
             />
             <button 
               type="button"
@@ -324,7 +369,7 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
                   setCidades(novas);
                 }}
                 placeholder="Nome da cidade (Ex: Paris)"
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs focus:outline-none focus:border-cyan-400 text-white"
+                className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs focus:outline-none focus:border-cyan-400 text-slate-100"
               />
               <p className="text-[10px] text-slate-500">
                 A cidade será validada no país informado antes de criar a expedição.
@@ -343,7 +388,7 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
                       novas[index].ordem = e.target.value;
                       setCidades(novas);
                     }}
-                    className="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-white"
+                    className="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-slate-100"
                   />
                 </div>
 
@@ -356,7 +401,7 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
                       novas[index].idioma = e.target.value;
                       setCidades(novas);
                     }}
-                    className="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-white"
+                    className="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-slate-100"
                   >
                     <option value="Francês (França)">Francês (França)</option>
                     <option value="Francês (Canadá)">Francês (Canadá)</option>
@@ -378,7 +423,7 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
                       novas[index].estilo = e.target.value;
                       setCidades(novas);
                     }}
-                    className="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-white"
+                    className="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-slate-100"
                   >
                     <option value="Todos">Todos (fotos e linguísticos)</option>
                     <option value="Somente Fotos da Cidade">Somente Fotos</option>

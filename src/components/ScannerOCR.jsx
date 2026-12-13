@@ -206,7 +206,7 @@ export default function ScannerOCR({ cidadeAtiva, viagemId, user, onRegistoCriad
   return (
     <section className="bg-slate-800/70 border border-slate-700 rounded-2xl p-4">
       <p className="text-[10px] uppercase tracking-wider text-cyan-400">Scanner de viagem</p>
-      <h2 className="font-bold text-white mt-1 flex items-center gap-2"><ScanText size={18} /> Ler e traduzir texto</h2>
+      <h2 className="font-bold text-slate-100 mt-1 flex items-center gap-2"><ScanText size={18} /> Ler e traduzir texto</h2>
       <p className="text-xs text-slate-400 mt-2">Fotografe um menu, placa ou rótulo, ou digite o texto diretamente para traduzir mais rápido.</p>
 
       {erro && <div className="mt-3 p-3 bg-red-500/20 border border-red-500/40 text-red-200 rounded-xl text-xs">{erro}</div>}
@@ -224,7 +224,7 @@ export default function ScannerOCR({ cidadeAtiva, viagemId, user, onRegistoCriad
 
       <label className="block text-[11px] text-slate-400 mt-3">
         Idioma do texto
-        <select value={idiomaOrigem} onChange={(event) => setIdiomaOrigem(event.target.value)} className="w-full mt-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+        <select value={idiomaOrigem} onChange={(event) => setIdiomaOrigem(event.target.value)} className="w-full mt-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
           <option value="fr">Francês</option>
           <option value="en">Inglês</option>
         </select>
@@ -240,7 +240,7 @@ export default function ScannerOCR({ cidadeAtiva, viagemId, user, onRegistoCriad
           }}
           rows={4}
           placeholder="Digite ou cole aqui o texto de um menu, placa ou rótulo..."
-          className="w-full mt-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder:text-slate-500 resize-y"
+          className="w-full mt-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 resize-y"
         />
       </label>
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { supabase } from '../lib/supabase';
-import { Mail, Lock, Sparkles, Camera } from 'lucide-react';
+import { Mail, Lock, Sparkles, Camera, Compass, MapPin } from 'lucide-react';
 
 export default function Auth({ onAuthSucesso, modoRecuperacaoSenha = false, onSenhaAtualizada }) {
   const [isLogin, setIsLogin] = useState(true);
@@ -77,20 +77,35 @@ export default function Auth({ onAuthSucesso, modoRecuperacaoSenha = false, onSe
   };
 
   return (
-    <div className="w-full max-w-md mx-auto bg-white rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-slate-100 overflow-hidden my-8">
-      {/* Topo estilo ilustração igual à referência */}
-      <div className="bg-gradient-to-br from-[#00D2C4] to-[#00A396] p-8 text-center relative overflow-hidden">
-        <div className="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-        
-        <div className="inline-flex p-4 bg-white/20 backdrop-blur-md rounded-3xl text-white shadow-lg mb-2">
-          <Camera className="w-10 h-10" />
-        </div>
-        
-        <div className="w-16 h-1.5 bg-white/30 rounded-full mx-auto mt-3" />
-      </div>
+    <main className="auth-page">
+      <div className="auth-shell">
+        <aside className="auth-story">
+          <div className="auth-brand">
+            <span className="auth-brand-mark"><Compass size={21} /></span>
+            <span>TravelQuest</span>
+          </div>
+          <div className="auth-story-copy">
+            <p className="auth-eyebrow">Viajar também é descobrir</p>
+            <h1>O mundo fica melhor quando a gente explora.</h1>
+            <p>Planeje em conjunto, viva pequenas aventuras e guarde cada história pelo caminho.</p>
+          </div>
+          <div className="auth-map-art" aria-hidden="true">
+            <span className="auth-map-sun" />
+            <span className="auth-map-route auth-map-route-one" />
+            <span className="auth-map-route auth-map-route-two" />
+            <span className="auth-map-pin auth-map-pin-one"><MapPin size={19} /></span>
+            <span className="auth-map-pin auth-map-pin-two"><Camera size={17} /></span>
+            <span className="auth-map-stamp">VÁ<br />MAIS<br />LONGE</span>
+          </div>
+          <p className="auth-story-footer">Seu próximo capítulo começa aqui.</p>
+        </aside>
 
-      {/* Formulário */}
-      <div className="p-8 space-y-6">
+        <section className="auth-panel">
+          <div className="auth-panel-topline">
+            <span>{modoRecuperacaoSenha ? 'ACESSO SEGURO' : 'SUA PRÓXIMA VIAGEM'}</span>
+            <span className="auth-panel-dot" />
+          </div>
+          <div className="auth-form-content">
         <div>
           <h2 className="text-3xl font-black text-slate-900 tracking-tight">
             {modoRecuperacaoSenha
@@ -173,7 +188,7 @@ export default function Auth({ onAuthSucesso, modoRecuperacaoSenha = false, onSe
           <button 
             type="submit" 
             disabled={loading} 
-            className="w-full bg-[#00D2C4] hover:bg-[#00beb1] text-white font-bold py-4 px-6 rounded-2xl shadow-[0_10px_20px_rgba(0,210,196,0.3)] transition-all duration-200 flex justify-center items-center gap-2 active:scale-[0.98] text-base mt-2"
+            className="w-full bg-[#00D2C4] hover:bg-[#00beb1] text-slate-100 font-bold py-4 px-6 rounded-2xl shadow-[0_10px_20px_rgba(0,210,196,0.3)] transition-all duration-200 flex justify-center items-center gap-2 active:scale-[0.98] text-base mt-2"
           >
             {loading
               ? 'Aguarde...'
@@ -186,7 +201,7 @@ export default function Auth({ onAuthSucesso, modoRecuperacaoSenha = false, onSe
         </form>
 
         {!modoRecuperacaoSenha && (
-          <div className="text-center pt-2 border-t border-slate-100">
+          <div className="text-center pt-5 border-t border-slate-100">
             <button
               type="button"
               onClick={() => {
@@ -208,7 +223,10 @@ export default function Auth({ onAuthSucesso, modoRecuperacaoSenha = false, onSe
             </button>
           </div>
         )}
+          </div>
+          <p className="auth-panel-footer">TravelQuest <span>·</span> Expedições feitas em conjunto</p>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }

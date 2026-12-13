@@ -145,7 +145,7 @@ export default function MapaViagem({
   return (
     <section className="bg-slate-800/70 border border-slate-700 p-4 rounded-2xl">
       <div className="mb-3">
-        <h2 className="font-bold text-white flex items-center gap-2">
+        <h2 className="font-bold text-slate-100 flex items-center gap-2">
           <MapPin className="text-cyan-400" /> Lugares para visitar em {cidadeAtiva?.nome_cidade}
         </h2>
       </div>
@@ -172,7 +172,7 @@ export default function MapaViagem({
           }}
           placeholder="Lugar que quero visitar"
           maxLength={120}
-          className="min-w-0 flex-1 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder:text-slate-500 outline-none focus:border-cyan-400"
+          className="min-w-0 flex-1 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-cyan-400"
         />
         <button
           type="submit"
@@ -195,7 +195,7 @@ export default function MapaViagem({
               disabled={guardandoLocal}
               className="w-full p-2.5 rounded-xl border border-slate-700 bg-slate-900/50 text-left hover:border-cyan-400/60 disabled:opacity-50"
             >
-              <p className="text-xs font-semibold text-white truncate">{resultado.name || nomeLocal.trim()}</p>
+              <p className="text-xs font-semibold text-slate-100 truncate">{resultado.name || nomeLocal.trim()}</p>
               <p className="text-[10px] text-slate-400 truncate">{resultado.display_name}</p>
             </button>
           ))}
@@ -212,7 +212,7 @@ export default function MapaViagem({
             >
               <div className="flex items-center gap-2">
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-white truncate">{local.nome}</p>
+                  <p className="text-xs font-semibold text-slate-100 truncate">{local.nome}</p>
                   <p className="text-[10px] text-slate-400 truncate">{local.endereco}</p>
                 </div>
                 {local.criado_por === userId && (
@@ -280,7 +280,7 @@ export default function MapaViagem({
               disabled={!podeEditarLink || salvandoLink}
               onChange={(event) => onLinkChange(event.target.value, 'link_maps_titulo')}
               placeholder={`Ex.: Roteiro de ${cidadeAtiva.nome_cidade}`}
-              className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-800 p-2 text-xs text-white placeholder:text-slate-500 disabled:opacity-70"
+              className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-800 p-2 text-xs text-slate-100 placeholder:text-slate-500 disabled:opacity-70"
             />
             <label htmlFor={`saved-places-link-${cidadeAtiva.id}`} className="mt-2 block text-[10px] text-slate-400">
               Cole o link compartilhado da lista do Google Maps.
@@ -292,7 +292,7 @@ export default function MapaViagem({
               disabled={!podeEditarLink || salvandoLink}
               onChange={(event) => onLinkChange(event.target.value)}
               placeholder="https://maps.app.goo.gl/..."
-              className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-800 p-2 text-xs text-white placeholder:text-slate-500 disabled:opacity-70"
+              className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-800 p-2 text-xs text-slate-100 placeholder:text-slate-500 disabled:opacity-70"
             />
             {podeEditarLink && (
               <button

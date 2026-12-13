@@ -87,7 +87,7 @@ if (!session) {
 
   // Fluxo de navegação quando autenticado
   return (
-    <div className="min-h-screen bg-slate-950 py-6 px-4">
+    <div className="min-h-screen bg-slate-950 px-4 py-8 md:px-8">
       {view === 'dashboard' && (
         <DashboardViagens 
           user={session.user} 

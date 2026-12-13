@@ -281,7 +281,7 @@ export default function DesafioCard({
       <div className="flex items-start justify-between gap-3 mb-4">
         <div>
           <p className="text-[10px] uppercase tracking-wider text-cyan-400">Missão da etapa</p>
-          <h2 className="font-bold text-white mt-1">Desafio em {cidadeAtiva.nome_cidade}</h2>
+          <h2 className="font-bold text-slate-100 mt-1">Desafio em {cidadeAtiva.nome_cidade}</h2>
         </div>
         <span className="text-[10px] font-bold bg-amber-400/15 text-amber-300 px-2 py-1 rounded-full">
           {pontosViagem === null ? '...' : `${pontosViagem} pts`}
@@ -330,7 +330,7 @@ export default function DesafioCard({
           </div>
 
           <div>
-            <h3 className="font-bold text-white">{desafio.titulo}</h3>
+            <h3 className="font-bold text-slate-100">{desafio.titulo}</h3>
             <p className="text-xs leading-relaxed text-slate-300 mt-2">{desafio.descricao_missao}</p>
           </div>
 

@@ -23,6 +23,7 @@ No painel inicial, selecione **Nova Viagem** e informe:
 
 - **Título da viagem**, para identificar a expedição no painel.
 - **País principal**, usado para validar as cidades do roteiro e contextualizar os desafios.
+- **Datas de partida e retorno**, que aparecem no painel. O ranking encerra automaticamente no fim da data de retorno (horário de Brasília).
 - **Participantes**, usando o e-mail associado à conta TravelQuest de cada pessoa. O participante precisa se cadastrar antes de ser adicionado; isso não envia um convite por e-mail.
 - **Cidades**, com nome, posição no roteiro, idioma local e estilo dos desafios.
 
@@ -61,7 +62,7 @@ Para concluir:
 
 O **Diário de Bordo** reúne missões concluídas e leituras guardadas pelo scanner. Abra um registro para ver seu texto, cidade, horário e foto. Se uma recordação tiver localização, ela também aparece no mapa de recordações. Fotos são privadas para os membros da viagem; quem enviou uma foto pode removê-la sem apagar o texto do registro. A remoção da foto não apaga a missão concluída nem seus pontos.
 
-O **Ranking da Expedição** mostra os participantes e seus pontos. A lista é atualizada automaticamente a cada 10 segundos e pode ser atualizada manualmente. Os pontos são obtidos ao concluir desafios e podem ser usados para trocar uma missão.
+O **Ranking da Expedição** mostra os participantes e seus pontos. A lista é atualizada automaticamente a cada 10 segundos e pode ser atualizada manualmente. Os pontos são obtidos ao concluir desafios e podem ser usados para trocar uma missão. O dono pode finalizar a expedição antes do retorno; quando chega o fim da data de retorno, o ranking é encerrado automaticamente. Depois do encerramento, o resultado final continua visível, mas não é possível concluir ou trocar missões nem alterar a pontuação. Em caso de empate, todos os participantes com a maior pontuação são destacados.
 
 ### 6. Usar mapa, scanner e conversor
 
@@ -77,7 +78,7 @@ Use **As minhas viagens** para sair dos detalhes e voltar ao painel de expediç�
 
 | Papel | O que pode fazer |
 |---|---|
-| Dono | Acessar a viagem, participar das missões e editar idioma, estilo de desafio e link de lista do Google Maps. |
+| Dono | Acessar a viagem, participar das missões, editar idioma, estilo de desafio e link de lista do Google Maps, e finalizar a expedição antes da data de retorno. |
 | Colaborador | Acessar a viagem, participar das missões e usar os recursos compartilhados; as configurações reservadas ao dono ficam somente para consulta. |
 
 Cada participante mantém suas próprias missões ativas, pontos e fotos enviadas. Os membros da viagem podem consultar os registros compartilhados do diário e as fotos privadas da viagem. Cada participante só pode remover suas próprias fotos e seus próprios lugares salvos.
@@ -173,7 +174,7 @@ Os deployments de preview podem usar URLs diferentes das de produção. Para tes
 
 ## Configuração e segurança
 
-O projeto Supabase usado pelo app já deve ter schema, migrações, políticas RLS, Storage e Edge Function configurados. Para este ambiente, não é necessário recriar o banco nem reaplicar as migrações já executadas. Os arquivos `supabase/migrations/` documentam as alterações de schema e segurança feitas ao longo do projeto.
+O projeto Supabase usado pelo app já deve ter schema, migrações, políticas RLS, Storage e Edge Function configurados. Não recrie o banco nem reaplique migrações já executadas. Ao atualizar o app, aplique as migrações novas ainda pendentes; por exemplo, datas e encerramento do ranking exigem `20261213200500_trip_dates_and_final_ranking.sql` no Supabase antes de publicar o front-end. Os arquivos `supabase/migrations/` documentam as alterações de schema e segurança feitas ao longo do projeto.
 
 A geração de desafios é realizada pela Edge Function `gerar-desafio`. Se o código dessa função mudar, publique a versão atualizada com a Supabase CLI:
 

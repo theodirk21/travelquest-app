@@ -108,7 +108,7 @@ export default function ConversorMoeda() {
       <div className="flex justify-between items-center gap-3">
         <div>
           <p className="text-[10px] uppercase tracking-wider text-cyan-400">Conversor rápido</p>
-          <h2 className="font-bold text-white flex items-center gap-2 mt-1"><Calculator size={18} /> Qualquer moeda</h2>
+          <h2 className="font-bold text-slate-100 flex items-center gap-2 mt-1"><Calculator size={18} /> Qualquer moeda</h2>
         </div>
         <button type="button" onClick={() => void carregarTaxa()} disabled={carregando} className="p-2 text-cyan-400 hover:bg-cyan-500/10 rounded-lg disabled:opacity-50" aria-label="Atualizar cotação">
           {carregando ? <Loader2 size={16} className="animate-spin" /> : <RefreshCw size={16} />}
@@ -117,20 +117,20 @@ export default function ConversorMoeda() {
       {erro && <p className="mt-3 text-xs text-amber-300">{erro}</p>}
       <div className="grid grid-cols-[1fr_auto_1fr] gap-2 items-end mt-4">
         <label className="text-[11px] text-slate-400">De
-          <select value={origem} onChange={(event) => alterarOrigem(event.target.value)} className="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-white">
+          <select value={origem} onChange={(event) => alterarOrigem(event.target.value)} className="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-slate-100">
             {opcoes.map(([codigo, nome]) => <option key={codigo} value={codigo}>{codigo} — {nome}</option>)}
           </select>
         </label>
         <button type="button" onClick={inverterMoedas} className="mb-0.5 p-2 text-cyan-300 bg-cyan-500/10 rounded-lg hover:bg-cyan-500/20" aria-label="Inverter moedas"><ArrowRightLeft size={16} /></button>
         <label className="text-[11px] text-slate-400">Para
-          <select value={destino} onChange={(event) => alterarDestino(event.target.value)} className="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-white">
+          <select value={destino} onChange={(event) => alterarDestino(event.target.value)} className="w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-slate-100">
             {opcoes.map(([codigo, nome]) => <option key={codigo} value={codigo}>{codigo} — {nome}</option>)}
           </select>
         </label>
       </div>
       <div className="grid grid-cols-2 gap-2 mt-3">
-        <input value={valorOrigem} onChange={(event) => alterarValorOrigem(event.target.value)} inputMode="decimal" placeholder={`Valor em ${origem}`} className="bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-sm text-white" />
-        <input value={valorDestino} onChange={(event) => alterarValorDestino(event.target.value)} inputMode="decimal" placeholder={`Valor em ${destino}`} className="bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-sm text-white" />
+        <input value={valorOrigem} onChange={(event) => alterarValorOrigem(event.target.value)} inputMode="decimal" placeholder={`Valor em ${origem}`} className="bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-sm text-slate-100" />
+        <input value={valorDestino} onChange={(event) => alterarValorDestino(event.target.value)} inputMode="decimal" placeholder={`Valor em ${destino}`} className="bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-sm text-slate-100" />
       </div>
       {taxa && <p className="text-[11px] text-teal-300 mt-3">1 {origem} = {formatar(taxa)} {destino}</p>}
     </section>
