@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "TravelQuest",
+  "short_name": "TravelQuest",
+  "description": "Planeje expedições e viva desafios com seus companheiros de viagem.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101713",
+  "theme_color": "#17211c",
+  "icons": [
+    {
+      "src": "/icons/travelquest-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/travelquest-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
