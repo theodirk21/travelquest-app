@@ -129,18 +129,19 @@ export default function Auth({ onAuthSucesso, modoRecuperacaoSenha = false, onSe
               : handleAuth}
           className="space-y-4"
         >
-          <div className="relative">
-            <Mail className="w-5 h-5 text-slate-400 absolute left-4 top-3.5" />
-            <input 
-              type="email"
-              required={!modoRecuperacaoSenha}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              disabled={modoRecuperacaoSenha}
-              className="w-full pl-12 pr-4 py-3.5 bg-[#F8FAFC] border border-slate-200 rounded-2xl text-slate-800 placeholder-slate-400 outline-none focus:border-[#00D2C4] focus:bg-white focus:ring-4 focus:ring-[#00D2C4]/10 transition-all text-sm"
-              placeholder="Seu e-mail"
-            />
-          </div>
+          {!modoRecuperacaoSenha && (
+            <div className="relative">
+              <Mail className="w-5 h-5 text-slate-400 absolute left-4 top-3.5" />
+              <input 
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full pl-12 pr-4 py-3.5 bg-[#F8FAFC] border border-slate-200 rounded-2xl text-slate-800 placeholder-slate-400 outline-none focus:border-[#00D2C4] focus:bg-white focus:ring-4 focus:ring-[#00D2C4]/10 transition-all text-sm"
+                placeholder="Seu e-mail"
+              />
+            </div>
+          )}
 
           {!solicitandoRecuperacao && (
             <div className="relative">
