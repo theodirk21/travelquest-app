@@ -130,19 +130,19 @@ npm run preview
 
 `npm run lint` verifica problemas estáticos. `npm run build` cria a versão de produção em `dist`. `npm run preview` serve localmente a última build; execute o build antes do preview.
 
-## Publicação no Cloudflare Pages
+## Publicação no Cloudflare Workers
 
-O front-end é estático e pode ser publicado pelo Cloudflare Pages; autenticação, banco de dados, fotos e geração de desafios continuam no Supabase. O deploy por GitHub publica automaticamente novas versões após atualizações na branch de produção.
+O front-end é estático e pode ser publicado no Cloudflare Workers como static assets; autenticação, banco de dados, fotos e geração de desafios continuam no Supabase. O arquivo `wrangler.jsonc` configura a pasta `dist/` e o fallback SPA. O deploy conectado ao GitHub publica automaticamente novas versões após atualizações na branch de produção.
 
-1. Envie o projeto para um repositório GitHub. Um repositório privado é recomendado enquanto o projeto está em desenvolvimento. Antes do primeiro push, confira os arquivos staged e confirme que `.env.local`, credenciais e dados privados não serão enviados.
-2. No Cloudflare Dashboard, escolha **Workers & Pages → Create application → Pages → Connect to Git** e conecte o repositório.
-3. Configure **Build command** como `npm run build` e **Build output directory** como `dist`. Deixe a raiz padrão se o `package.json` estiver na raiz.
-4. Nas variáveis de build do Pages, configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
-5. Depois do primeiro deploy, copie o endereço HTTPS `*.pages.dev`.
-6. No Supabase, em **Authentication → URL Configuration**, defina o endereço do site publicado como **Site URL** e adicione-o à lista de **Redirect URLs**. Mantenha os endereços locais necessários para desenvolvimento.
+1. Envie o projeto para um repositório GitHub. Um repositório privado é recomendado enquanto o projeto está em desenvolvimento. Antes do push, confira que `.env.local`, credenciais e dados privados não serão enviados.
+2. No Cloudflare Dashboard, escolha **Workers & Pages → Create application → From Git repository → Continue with GitHub** e conecte `theodirk21/travelquest-app`.
+3. Configure a branch de produção como `main`, o **Build command** como `npm run build` e o **Deploy command** como `npx wrangler deploy`. Mantenha a raiz padrão se o `package.json` e `wrangler.jsonc` estiverem na raiz.
+4. Adicione as variáveis de build `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` nos ambientes de produção e preview, conforme necessário.
+5. Inicie o deploy e abra o endereço HTTPS `*.workers.dev` fornecido pelo Cloudflare.
+6. No Supabase, em **Authentication → URL Configuration**, defina o endereço publicado como **Site URL** e adicione-o à lista de **Redirect URLs**. Mantenha os endereços locais necessários para desenvolvimento.
 7. Teste cadastro, login, recuperação de senha, criação de viagens, missões, fotos e diário no site publicado.
 
-Para cada atualização, envie o código para a branch conectada ao Pages e acompanhe o build em **Workers & Pages → seu projeto → Deployments**. Se um deploy falhar, abra os logs do build; confira principalmente se o build usa `npm run build`, se a saída é `dist` e se as variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` estão definidas para o ambiente de produção.
+Para cada atualização, envie o código para a branch conectada e acompanhe o build em **Workers & Pages → seu projeto → Deployments**. Se um deploy falhar, abra os logs do build; confira se o comando de build é `npm run build`, se o deploy usa `npx wrangler deploy`, se o arquivo `wrangler.jsonc` está no repositório e se as variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` estão definidas para o ambiente correto.
 
 Os deployments de preview podem usar URLs diferentes das de produção. Para testar confirmação de e-mail e recuperação de senha em preview, a URL de redirecionamento correspondente também precisa estar permitida no Supabase. Não permita curingas amplos sem necessidade.
 
