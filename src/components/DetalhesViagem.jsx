@@ -581,6 +581,14 @@ export default function DetalhesViagem({ viagem, user, onVoltar }) {
         <div className="py-16 text-center text-xs text-slate-400">Carregando roteiro e participantes...</div>
       ) : (
         <div className="space-y-6">
+          <RankingViagem
+            viagemId={viagem.id}
+            userId={user.id}
+            encerrado={viagemEncerrada}
+            refreshKey={rankingAtualizacao}
+            onRankingAtualizado={atualizarParticipantesRanking}
+          />
+
           <section>
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-xs font-semibold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
@@ -737,14 +745,6 @@ export default function DetalhesViagem({ viagem, user, onVoltar }) {
               onRegistoCriado={() => setDiarioAtualizacao((atual) => atual + 1)}
             />
           )}
-
-          <RankingViagem
-            viagemId={viagem.id}
-            userId={user.id}
-            encerrado={viagemEncerrada}
-            refreshKey={rankingAtualizacao}
-            onRankingAtualizado={atualizarParticipantesRanking}
-          />
 
           <ConversorMoeda />
         </div>
