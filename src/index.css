@@ -1267,14 +1267,29 @@ h3 {
 .dashboard-trip-card.is-closed,
 .dashboard-trip-card.is-closed.dashboard-trip-card-1,
 .dashboard-trip-card.is-closed.dashboard-trip-card-2 {
-  border-color: #46534b;
+  border-color: #8c753d;
   background:
-    radial-gradient(circle at 100% 0%, rgb(126 137 129 / 12%), transparent 10rem),
-    #1b211e;
+    radial-gradient(circle at 100% 0%, rgb(226 190 82 / 27%), transparent 10rem),
+    #2b291f;
 }
 
 .dashboard-trip-card.is-closed:hover {
-  border-color: #728078;
+  border-color: #d0ad52;
+}
+
+.dashboard-trip-card.is-closed .dashboard-trip-number,
+.dashboard-trip-card.is-closed .dashboard-trip-icon {
+  color: #e2c76f;
+}
+
+.dashboard-trip-card.is-closed .dashboard-trip-icon {
+  background: #4b4327;
+}
+
+.dashboard-trip-card.is-closed .dashboard-trip-closed {
+  border-color: rgb(226 199 111 / 38%);
+  color: #e2c76f;
+  background: rgb(226 190 82 / 13%);
 }
 
 .dashboard-trip-card::after {
