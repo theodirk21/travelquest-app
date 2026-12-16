@@ -339,7 +339,7 @@ export default function DetalhesViagem({ viagem, user, onVoltar }) {
               disabled={finalizandoViagem}
               aria-label={finalizandoViagem ? 'Finalizando jogo' : 'Finalizar jogo'}
               title={finalizandoViagem ? 'Finalizando jogo' : 'Finalizar jogo'}
-              className="finalizar-viagem-button inline-flex items-center gap-0.5 rounded border border-red-500 px-0.5 py-px text-[6px] font-semibold leading-none text-red-400 hover:border-red-400 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-60"
+              className="finalizar-viagem-button inline-flex items-center gap-0.5 rounded border border-red-500 px-0.5 py-px text-[11px] font-semibold leading-none text-red-400 hover:border-red-400 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-60"
             >
               {finalizandoViagem
                 ? <Loader2 size={8} className="animate-spin" />

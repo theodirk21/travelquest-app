@@ -128,29 +128,33 @@ export default function DashboardViagens({ user, onLogout, onNovaViagem, onSelec
           </div>
         ) : (
           <div className="dashboard-trip-grid">
-            {viagens.map((viagem, index) => (
-              <button
-                type="button"
-                key={viagem.id}
-                onClick={() => onSelecionarViagem(viagem)}
-                className={`dashboard-trip-card dashboard-trip-card-${index % 3}`}
-              >
-                <span className="dashboard-trip-number">EXPEDIÇÃO {String(index + 1).padStart(2, '0')}</span>
-                <span className="dashboard-trip-icon"><MapPin size={18} /></span>
-                <span className="dashboard-trip-title">{viagem.titulo}</span>
-                <span className="dashboard-trip-country">{viagem.pais_principal}</span>
-                <span className="dashboard-trip-date">
-                  <Calendar size={13} /> {formatarDatasViagem(viagem.data_inicio, viagem.data_fim)}
-                </span>
-                {viagemEstaEncerrada(viagem, agora) && (
-                  <span className="dashboard-trip-closed">Ranking finalizado</span>
-                )}
-                <span className={`dashboard-trip-role ${viagem.papel === 'dono' ? 'is-owner' : ''}`}>
-                  {viagem.papel === 'dono' ? 'Organizador' : 'Colaborador'}
-                </span>
-                <span className="dashboard-trip-open"><ArrowUpRight size={18} /></span>
-              </button>
-            ))}
+            {viagens.map((viagem, index) => {
+              const encerrada = viagemEstaEncerrada(viagem, agora);
+
+              return (
+                <button
+                  type="button"
+                  key={viagem.id}
+                  onClick={() => onSelecionarViagem(viagem)}
+                  className={`dashboard-trip-card dashboard-trip-card-${index % 3}${encerrada ? ' is-closed' : ''}`}
+                >
+                  <span className="dashboard-trip-number">EXPEDIÇÃO {String(index + 1).padStart(2, '0')}</span>
+                  <span className="dashboard-trip-icon"><MapPin size={18} /></span>
+                  <span className="dashboard-trip-title">{viagem.titulo}</span>
+                  <span className="dashboard-trip-country">{viagem.pais_principal}</span>
+                  <span className="dashboard-trip-date">
+                    <Calendar size={13} /> {formatarDatasViagem(viagem.data_inicio, viagem.data_fim)}
+                  </span>
+                  {encerrada && (
+                    <span className="dashboard-trip-closed">Ranking finalizado</span>
+                  )}
+                  <span className={`dashboard-trip-role ${viagem.papel === 'dono' ? 'is-owner' : ''}`}>
+                    {viagem.papel === 'dono' ? 'Organizador' : 'Colaborador'}
+                  </span>
+                  <span className="dashboard-trip-open"><ArrowUpRight size={18} /></span>
+                </button>
+              );
+            })}
           </div>
         )}
       </section>

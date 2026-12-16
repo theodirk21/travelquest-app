@@ -1264,6 +1264,19 @@ h3 {
   box-shadow: 0 16px 35px rgb(0 0 0 / 28%);
 }
 
+.dashboard-trip-card.is-closed,
+.dashboard-trip-card.is-closed.dashboard-trip-card-1,
+.dashboard-trip-card.is-closed.dashboard-trip-card-2 {
+  border-color: #46534b;
+  background:
+    radial-gradient(circle at 100% 0%, rgb(126 137 129 / 12%), transparent 10rem),
+    #1b211e;
+}
+
+.dashboard-trip-card.is-closed:hover {
+  border-color: #728078;
+}
+
 .dashboard-trip-card::after {
   border-color: rgb(131 200 156 / 12%);
 }
@@ -1455,6 +1468,10 @@ h3 {
   background: rgb(131 200 156 / 9%);
   font-size: 9px;
   font-weight: 700;
+}
+
+.finalizar-viagem-button {
+  font-size: 11px;
 }
 
 @media (max-width: 500px) {
