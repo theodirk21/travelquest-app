@@ -168,7 +168,10 @@ Deno.serve(async (request: Request) => {
       Se for uma missão linguística, somente a frase que a pessoa deve falar fica no idioma local (${idioma}).
       As missões devem ser variadas e específicas, não repita a mesma ideia com palavras diferentes.
       Para missões fotográficas, alterne entre temas visuais diferentes (por exemplo, cores, texturas, luz e sombra,
-      reflexos, formas, perspectivas e detalhes arquitetônicos) e proponha uma composição concreta para a foto.
+      reflexos, formas, perspectivas e detalhes arquitetônicos). Crie uma tarefa simples e natural, que caiba em
+      uma ou duas frases e possa ser feita em condições comuns, sem depender de sol, horário ou clima específicos.
+      Não imponha regras técnicas de enquadramento, posições exatas, proporções, cortes nem instruções rígidas de composição;
+      uma sugestão visual opcional é suficiente.
       Para missões linguísticas, varie a interação; não peça sempre uma recomendação.
       Histórico recente desta pessoa nesta cidade (não repita nem reformule estas missões):
       ${historicoFormatado}
