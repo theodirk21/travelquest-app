@@ -163,6 +163,9 @@ Deno.serve(async (request: Request) => {
     const prompt = `
       Destino informado pelo grupo: cidade de ${cidade.nome_cidade}, país de ${viagem.pais_principal}.
       Gere um desafio lúdico e divertido de viagem para ${descricaoGrupo} nesse destino.
+      Relacione a missão à cidade e ao país informados, usando características locais ou pontos públicos conhecidos
+      quando você tiver confiança de que são reais e ficam nesse destino. Se não tiver certeza, não invente nomes,
+      atrações, costumes ou detalhes locais; escolha uma ideia que faça sentido para a cidade sem afirmar fatos duvidosos.
       IMPORTANTE: escreva o título, a descrição, a tradução e a pronúncia em português brasileiro natural.
       Use "você", "seu/sua" e formas comuns no Brasil; nunca use "tu", "teu/tua" nem construções do português de Portugal.
       Se for uma missão linguística, somente a frase que a pessoa deve falar fica no idioma local (${idioma}).
@@ -175,8 +178,8 @@ Deno.serve(async (request: Request) => {
       Para missões linguísticas, varie a interação; não peça sempre uma recomendação.
       Histórico recente desta pessoa nesta cidade (não repita nem reformule estas missões):
       ${historicoFormatado}
-      Use apenas informações de destino explicitamente fornecidas. Não presuma que a cidade fica em uma região específica,
-      não invente monumentos, edifícios, costumes ou detalhes locais, e não peça para fotografar pessoas sem consentimento.
+      Não presuma que a cidade fica em uma região específica nem exija entrada paga ou acesso a locais privados.
+      Não peça para fotografar pessoas sem consentimento.
       A variante canadense do francês define apenas a frase no idioma local; ela não significa que o destino seja Quebec.
       ${instrucaoVarianteFrancesa}
       Modo selecionado: ${modo}. ${instrucaoModo}
