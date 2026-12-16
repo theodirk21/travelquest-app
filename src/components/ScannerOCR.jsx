@@ -153,7 +153,7 @@ export default function ScannerOCR({ cidadeAtiva, viagemId, user, onRegistoCriad
 
   const guardarNoDiario = async () => {
     if (!texto) {
-      setErro('Digite ou extraia um texto antes de guardar no diário.');
+      setErro('Digite ou extraia um texto antes de salvar no diário.');
       return;
     }
 
@@ -195,9 +195,9 @@ export default function ScannerOCR({ cidadeAtiva, viagemId, user, onRegistoCriad
       setProgresso(0);
       onRegistoCriado?.();
     } catch (err) {
-      console.error('Erro ao guardar OCR no diário:', err);
+      console.error('Erro ao salvar OCR no diário:', err);
       if (fotoPath) await supabase.storage.from('fotos-viagem').remove([fotoPath]);
-      setErro(err.message || 'Não foi possível guardar a leitura no diário.');
+      setErro(err.message || 'Não foi possível salvar a leitura no diário.');
     } finally {
       setSalvando(false);
     }
@@ -276,7 +276,7 @@ export default function ScannerOCR({ cidadeAtiva, viagemId, user, onRegistoCriad
 
           <button type="button" onClick={guardarNoDiario} disabled={salvando} className="w-full bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-bold py-3 rounded-xl text-xs flex justify-center items-center gap-2">
             {salvando ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
-            {salvando ? 'A guardar...' : 'Guardar leitura no diário'}
+            {salvando ? 'Salvando...' : 'Salvar leitura no diário'}
           </button>
         </div>
       )}

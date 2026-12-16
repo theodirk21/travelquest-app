@@ -105,7 +105,7 @@ export default function RankingViagem({
       {loading ? (
         <div className="bg-slate-800/50 border border-slate-700 rounded-2xl py-6 text-center text-xs text-slate-400">
           <Loader2 size={18} className="animate-spin mx-auto mb-2 text-cyan-400" />
-          A carregar classificação...
+          Carregando classificação...
         </div>
       ) : participantes.length === 0 ? (
         <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-4 text-center text-xs text-slate-400">
@@ -143,7 +143,7 @@ export default function RankingViagem({
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-semibold text-slate-100 truncate">
-                      {participante.nome} {eUtilizadorAtual && <span className="text-cyan-300">(tu)</span>}
+                      {participante.nome} {eUtilizadorAtual && <span className="text-cyan-300">(você)</span>}
                     </p>
                     <p className="text-[10px] text-slate-400">{participante.papel === 'dono' ? 'Organizador' : 'Colaborador'}</p>
                   </div>

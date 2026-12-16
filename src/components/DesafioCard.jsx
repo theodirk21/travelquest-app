@@ -44,7 +44,7 @@ export default function DesafioCard({
 
     if (ficheiro && !ficheiro.type.startsWith('image/')) {
       setFoto(null);
-      setErro('Escolha um ficheiro de imagem válido.');
+      setErro('Escolha um arquivo de imagem válido.');
       event.target.value = '';
       return;
     }
@@ -82,9 +82,9 @@ export default function DesafioCard({
       },
       (error) => {
         const mensagens = {
-          [error.PERMISSION_DENIED]: 'Permissão de localização negada. Autorize o GPS nas definições do navegador.',
-          [error.POSITION_UNAVAILABLE]: 'A localização não está disponível agora. Pode continuar sem GPS.',
-          [error.TIMEOUT]: 'A localização demorou demasiado. Pode tentar novamente ou continuar sem GPS.',
+          [error.PERMISSION_DENIED]: 'Permissão de localização negada. Autorize o GPS nas configurações do navegador.',
+          [error.POSITION_UNAVAILABLE]: 'A localização não está disponível agora. Você pode continuar sem GPS.',
+          [error.TIMEOUT]: 'A localização demorou demais. Você pode tentar novamente ou continuar sem GPS.',
         };
         setErro(mensagens[error.code] || 'Não foi possível obter a localização. Pode continuar sem GPS.');
         setObtendoLocalizacao(false);
@@ -199,7 +199,7 @@ export default function DesafioCard({
       });
 
       if (error) throw error;
-      if (!data?.desafio) throw new Error('A nova missão não foi devolvida pelo servidor.');
+      if (!data?.desafio) throw new Error('O servidor não retornou a nova missão.');
       setDesafio(data.desafio);
       onDesafioConcluido?.();
     } catch (err) {
@@ -308,7 +308,7 @@ export default function DesafioCard({
           <p className="text-xs text-slate-400 mb-4">
             {erroRestauracao
               ? 'Não foi possível verificar se você já tem uma missão ativa.'
-              : 'Gera uma missão baseada no idioma e estilo escolhidos para esta cidade.'}
+              : 'Gere uma missão baseada no idioma e no estilo escolhidos para esta cidade.'}
           </p>
           <button
             type="button"
@@ -317,7 +317,7 @@ export default function DesafioCard({
             className="w-full bg-cyan-500 hover:bg-cyan-400 disabled:opacity-60 text-slate-950 font-bold py-3 rounded-xl text-xs transition-colors flex items-center justify-center gap-2"
           >
             {loading || restaurando ? <Loader2 size={16} className="animate-spin" /> : <Award size={16} />}
-            {erroRestauracao ? 'Tentar recuperar missão' : loading ? 'A gerar missão...' : 'Gerar missão'}
+            {erroRestauracao ? 'Tentar recuperar missão' : loading ? 'Gerando missão...' : 'Gerar missão'}
           </button>
         </div>
       ) : (
@@ -389,7 +389,7 @@ export default function DesafioCard({
                   className="text-xs text-cyan-300 hover:text-cyan-200 disabled:opacity-60 font-semibold flex items-center gap-1.5"
                 >
                   {obtendoLocalizacao ? <Loader2 size={14} className="animate-spin" /> : <Crosshair size={14} />}
-                  {obtendoLocalizacao ? 'A obter localização...' : localizacao ? 'Localização adicionada' : 'Adicionar localização ao diário'}
+                  {obtendoLocalizacao ? 'Obtendo localização...' : localizacao ? 'Localização adicionada' : 'Adicionar localização ao diário'}
                 </button>
                 {localizacao && (
                   <p className="text-[10px] text-teal-300 mt-1 flex items-center gap-1">

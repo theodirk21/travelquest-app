@@ -119,7 +119,7 @@ export default function MapaViagem({
       setResultadosBusca([]);
     } catch (error) {
       console.error('Erro ao guardar local:', error);
-      setErro(error.message || 'Não foi possível guardar o local.');
+      setErro(error.message || 'Não foi possível salvar o local.');
     } finally {
       setGuardandoLocal(false);
     }
@@ -186,7 +186,7 @@ export default function MapaViagem({
 
       {resultadosBusca.length > 0 && (
         <div className="mb-3 space-y-2">
-          <p className="text-[11px] text-slate-400">Selecione o lugar correto para guardar na viagem:</p>
+          <p className="text-[11px] text-slate-400">Selecione o lugar correto para salvar na viagem:</p>
           {resultadosBusca.map((resultado) => (
             <button
               key={resultado.place_id}
@@ -204,7 +204,7 @@ export default function MapaViagem({
 
       {locais.length > 0 && (
         <div className="mt-4 space-y-2">
-          <p className="text-[10px] uppercase tracking-wider text-slate-400">Lugares guardados</p>
+          <p className="text-[10px] uppercase tracking-wider text-slate-400">Lugares salvos</p>
           {locais.map((local) => (
             <div
               key={local.id}

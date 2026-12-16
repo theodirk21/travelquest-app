@@ -127,11 +127,26 @@ Deno.serve(async (request: Request) => {
         : 'SOMENTE_LINGUISTICA';
     }
 
+    const { data: historicoDesafios, error: historicoError } = await supabase
+      .from('desafios')
+      .select('categoria, titulo, descricao_missao')
+      .eq('cidade_id', cidadeId)
+      .eq('criado_por', userData.user.id)
+      .order('created_at', { ascending: false })
+      .limit(12);
+
+    if (historicoError) throw historicoError;
+
     const quantidadeParticipantes = membros.length;
     const descricaoGrupo = quantidadeParticipantes === 1
       ? 'uma pessoa viajando sozinha'
       : `um grupo de ${quantidadeParticipantes} pessoas`;
     const idioma = cidade.idioma_local;
+    const historicoFormatado = JSON.stringify((historicoDesafios ?? []).map((desafio) => ({
+      categoria: desafio.categoria,
+      titulo: desafio.titulo,
+      descricao: desafio.descricao_missao,
+    })));
     const instrucaoVarianteFrancesa = idioma === 'Francês (Canadá)'
       ? 'Use francês canadense do Quebec (fr-CA), com vocabulário e expressões naturais do Canadá; evite formas exclusivas do francês europeu.'
       : idioma === 'Francês (França)' || idioma === 'Francês'
@@ -148,13 +163,17 @@ Deno.serve(async (request: Request) => {
     const prompt = `
       Destino informado pelo grupo: cidade de ${cidade.nome_cidade}, país de ${viagem.pais_principal}.
       Gere um desafio lúdico e divertido de viagem para ${descricaoGrupo} nesse destino.
-      IMPORTANTE: escreva o título e a descrição da missão em português brasileiro, para o viajante entender o que precisa fazer.
+      IMPORTANTE: escreva o título, a descrição, a tradução e a pronúncia em português brasileiro natural.
+      Use "você", "seu/sua" e formas comuns no Brasil; nunca use "tu", "teu/tua" nem construções do português de Portugal.
       Se for uma missão linguística, somente a frase que a pessoa deve falar fica no idioma local (${idioma}).
-      A tradução e a dica de pronúncia devem ser escritas em português brasileiro.
-      Se for uma missão fotográfica, escreva também o título e toda a descrição em português brasileiro.
+      As missões devem ser variadas e específicas, não repita a mesma ideia com palavras diferentes.
+      Para missões fotográficas, alterne entre temas visuais diferentes (por exemplo, cores, texturas, luz e sombra,
+      reflexos, formas, perspectivas e detalhes arquitetônicos) e proponha uma composição concreta para a foto.
+      Para missões linguísticas, varie a interação; não peça sempre uma recomendação.
+      Histórico recente desta pessoa nesta cidade (não repita nem reformule estas missões):
+      ${historicoFormatado}
       Use apenas informações de destino explicitamente fornecidas. Não presuma que a cidade fica em uma região específica,
-      não invente monumentos, edifícios, costumes ou detalhes locais. Prefira tarefas que funcionem em qualquer cidade,
-      como observar cores, formas, placas visíveis ou espaços públicos, sem afirmar que algo é típico daquele lugar.
+      não invente monumentos, edifícios, costumes ou detalhes locais, e não peça para fotografar pessoas sem consentimento.
       A variante canadense do francês define apenas a frase no idioma local; ela não significa que o destino seja Quebec.
       ${instrucaoVarianteFrancesa}
       Modo selecionado: ${modo}. ${instrucaoModo}
@@ -163,7 +182,7 @@ Deno.serve(async (request: Request) => {
       {
         "categoria": "LINGUISTICO" ou "FOTOGRAFICO",
         "titulo": "Título curto em português brasileiro",
-        "descricao_missao": "Instrução clara em português brasileiro",
+        "descricao_missao": "Instrução clara em português brasileiro, usando você",
         "frase_idioma_original": "Somente a frase falada no idioma local, ou null",
         "traducao_portuguese": "Tradução da frase para português brasileiro, ou null",
         "dica_pronuncia": "Dica de pronúncia explicada em português brasileiro, ou null"

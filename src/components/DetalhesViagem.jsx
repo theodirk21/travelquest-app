@@ -302,7 +302,7 @@ export default function DetalhesViagem({ viagem, user, onVoltar }) {
           onClick={onVoltar}
           className="flex items-center gap-1 text-xs text-slate-400 hover:text-cyan-300 transition-colors"
         >
-          <ArrowLeft size={16} /> As minhas viagens
+          <ArrowLeft size={16} /> Minhas viagens
         </button>
         <button
           type="button"
@@ -525,7 +525,7 @@ export default function DetalhesViagem({ viagem, user, onVoltar }) {
                       <option value="Espanhol">Espanhol</option>
                       <option value="Inglês">Inglês</option>
                       <option value="Italiano">Italiano</option>
-                      <option value="Português">Português</option>
+                      <option value="Português">Português (Brasil)</option>
                       <option value="Alemão">Alemão</option>
                       <option value="Japonês">Japonês</option>
                     </select>
@@ -578,7 +578,7 @@ export default function DetalhesViagem({ viagem, user, onVoltar }) {
       )}
 
       {loading ? (
-        <div className="py-16 text-center text-xs text-slate-400">A carregar roteiro e participantes...</div>
+        <div className="py-16 text-center text-xs text-slate-400">Carregando roteiro e participantes...</div>
       ) : (
         <div className="space-y-6">
           <section>
@@ -693,7 +693,7 @@ export default function DetalhesViagem({ viagem, user, onVoltar }) {
           <section>
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-xs font-semibold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
-                <Users size={16} /> Equipa da Expedição
+                <Users size={16} /> Equipe da expedição
               </h2>
               <span className="text-[10px] text-slate-400">{membros.length} participantes</span>
             </div>
@@ -712,7 +712,7 @@ export default function DetalhesViagem({ viagem, user, onVoltar }) {
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-semibold text-slate-100 truncate">
-                        {nome} {eUtilizadorAtual && <span className="text-cyan-300">(tu)</span>}
+                        {nome} {eUtilizadorAtual && <span className="text-cyan-300">(você)</span>}
                       </p>
                       {email && <p className="text-[10px] text-slate-400 truncate">{email}</p>}
                     </div>

@@ -9,7 +9,7 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
   const [dataFim, setDataFim] = useState('');
   const [emailConvidado, setEmailConvidado] = useState('');
   
-  // Lista de participantes (por defeito, inclui o próprio utilizador logado)
+  // Lista de participantes (inclui a pessoa que criou a viagem).
   const [colaboradores, setColaboradores] = useState([
     { id: user.id, email: user.email, nome: user.email.split('@')[0] }
   ]);
@@ -33,7 +33,7 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
       const perfilEncontrado = data?.[0];
 
       if (error || !perfilEncontrado) {
-        setErro('Utilizador não encontrado. Certifique-se de que o participante já tem conta no TravelQuest!');
+        setErro('Usuário não encontrado. Verifique se a pessoa já tem uma conta no TravelQuest.');
         return;
       }
 
@@ -183,8 +183,8 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
       if (onViagemCriada) onViagemCriada(viagemData);
 
     } catch (err) {
-      console.error('Erro ao guardar viagem:', err);
-      setErro(err.message || 'Erro ao guardar a expedição.');
+      console.error('Erro ao salvar viagem:', err);
+      setErro(err.message || 'Erro ao salvar a expedição.');
     } finally {
       setLoading(false);
     }
@@ -294,7 +294,7 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
           </div>
 
           <p className="text-[11px] text-slate-400">
-            Adiciona os e-mails dos participantes que vão planear e aceder a esta viagem contigo:
+            Adicione os e-mails dos participantes que vão planejar e acessar esta viagem com você:
           </p>
           
           <div className="space-y-2">
@@ -303,7 +303,7 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-cyan-400"></div>
                   <span className="font-medium text-slate-100">{c.email}</span>
-                  {c.id === user.id && <span className="text-[10px] bg-cyan-500/20 text-cyan-300 px-1.5 py-0.5 rounded">Tu (Organizador)</span>}
+                  {c.id === user.id && <span className="text-[10px] bg-cyan-500/20 text-cyan-300 px-1.5 py-0.5 rounded">Você (organizador)</span>}
                 </div>
                 {c.id !== user.id && (
                   <button type="button" onClick={() => removerColaborador(c.id)} className="text-red-400 hover:text-red-300 transition-colors">
@@ -408,7 +408,7 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
                     <option value="Espanhol">Espanhol</option>
                     <option value="Inglês">Inglês</option>
                     <option value="Italiano">Italiano</option>
-                    <option value="Português">Português</option>
+                    <option value="Português">Português (Brasil)</option>
                     <option value="Alemão">Alemão</option>
                     <option value="Japonês">Japonês</option>
                   </select>
@@ -440,7 +440,7 @@ export default function SetupViagem({ user, onLogout, onViagemCriada }) {
           disabled={loading}
           className="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold p-4 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2"
         >
-          {loading ? 'A criar expedição...' : <><Check size={18} /> Iniciar Expedição em Conjunto</>}
+          {loading ? 'Criando expedição...' : <><Check size={18} /> Iniciar Expedição em Conjunto</>}
         </button>
       </form>
     </div>

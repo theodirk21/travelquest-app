@@ -146,13 +146,13 @@ export default function DiarioViagem({ viagemId, userId, refreshKey }) {
       {loading ? (
         <div className="bg-slate-800/50 border border-slate-700 rounded-2xl py-8 text-center text-xs text-slate-400">
           <Loader2 size={18} className="animate-spin mx-auto mb-2 text-cyan-400" />
-          A carregar recordações...
+          Carregando memórias...
         </div>
       ) : registos.length === 0 ? (
         <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-5 text-center">
           <Camera size={28} className="mx-auto text-slate-500 mb-2" />
           <p className="text-xs font-semibold text-slate-300">O diário ainda está vazio.</p>
-          <p className="text-[11px] text-slate-500 mt-1">Conclua uma missão com foto para guardar a primeira recordação.</p>
+          <p className="text-[11px] text-slate-500 mt-1">Conclua uma missão com foto para salvar a primeira recordação.</p>
         </div>
       ) : (
         <div className="space-y-6">

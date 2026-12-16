@@ -59,12 +59,12 @@ export default function App() {
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-950 flex items-center justify-center text-cyan-400">
-        A carregar TravelQuest...
+        Carregando o TravelQuest...
       </div>
     );
   }
 
-// Se não estiver autenticado, mostra o ecrã de Login/Registo
+// Se não estiver autenticado, mostra a tela de login ou cadastro.
 if (!session) {
   return <Auth onAuthSucesso={() => {}} />;
 } 
